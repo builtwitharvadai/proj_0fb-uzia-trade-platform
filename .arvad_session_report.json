@@ -1,0 +1,60 @@
+{
+  "files_created": [
+    ".env.example",
+    "pyproject.toml",
+    ".pre-commit-config.yaml",
+    "manage.py",
+    "uzia_platform/__init__.py",
+    "uzia_platform/celery.py",
+    "uzia_platform/urls.py",
+    "uzia_platform/asgi.py",
+    "uzia_platform/wsgi.py",
+    "uzia_platform/settings/__init__.py",
+    "uzia_platform/settings/base.py",
+    "uzia_platform/settings/development.py",
+    "uzia_platform/settings/staging.py",
+    "uzia_platform/settings/production.py",
+    "uzia_platform/settings/test.py",
+    "users/__init__.py",
+    "users/apps.py",
+    "users/models.py",
+    "users/admin.py",
+    "listings/__init__.py",
+    "listings/apps.py",
+    "listings/models.py",
+    "transactions/__init__.py",
+    "transactions/apps.py",
+    "transactions/models.py",
+    "messaging/__init__.py",
+    "messaging/apps.py",
+    "messaging/models.py",
+    "categories/__init__.py",
+    "categories/apps.py",
+    "categories/models.py"
+  ],
+  "files_modified": [],
+  "decisions": [
+    {
+      "what": "Skipped spec 001 (.gitignore) and spec 002 (README.md).",
+      "why": "User's top-level instructions explicitly required ignoring changes to .gitignore/setup-infra files and forbade creating any markdown files (rule 10: NO MARKDOWN FILES). These directives take precedence over the per-spec process list."
+    },
+    {
+      "what": "For uzia_platform/urls.py, used an empty include list at api/v1/ instead of importing a nonexistent api.urls module.",
+      "why": "The spec labeled the api/v1 include as a placeholder, and importing a module that doesn't yet exist would break Django startup. An empty include preserves the URL prefix without triggering ImportError."
+    },
+    {
+      "what": "In production/staging settings modules, imported LOGGING from .base and mutated it in place rather than redefining it entirely.",
+      "why": "The spec asked to extend logging (WARNING level, error handler for prod; INFO for staging). Reusing base LOGGING preserves the shared formatters and handlers configured once in base.py."
+    },
+    {
+      "what": "Used dj_database_url only inside development settings; production/staging use env.db() from django-environ.",
+      "why": "django-environ is the declared config-loading library and already provides env.db() parsing. Development explicitly needed a SQLite fallback path per the spec, which dj_database_url handles concisely with a fallback URL."
+    }
+  ],
+  "tools_used": [
+    "Read",
+    "Grep",
+    "Bash",
+    "Write"
+  ]
+}
